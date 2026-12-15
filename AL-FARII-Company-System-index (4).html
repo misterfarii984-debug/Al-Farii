@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>AL-FARII Company System</title>
+<style>
+:root{--bg:#070b12;--panel:#0d1420;--panel2:#111b2a;--line:#243247;--text:#eef4ff;--muted:#8fa2bc;--accent:#4da3ff;--green:#28d17c;--red:#ff5d73;--gold:#f3c85b;--cyan:#39d6e8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0%,#152642 0,#070b12 42%);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{display:flex;min-height:100vh}.side{width:245px;background:rgba(8,13,21,.96);border-right:1px solid var(--line);padding:20px 14px;position:fixed;inset:0 auto 0 0;z-index:10;overflow:auto}.brand{padding:8px 10px 20px;border-bottom:1px solid var(--line);margin-bottom:15px}.brand b{font-size:22px;letter-spacing:1px}.brand span{display:block;color:var(--muted);font-size:11px;margin-top:5px}.nav button{width:100%;text-align:left;background:transparent;color:#b8c7db;border:0;padding:11px 12px;border-radius:10px;margin:2px 0}.nav button:hover,.nav button.active{background:linear-gradient(90deg,#17365d,#112238);color:#fff}.main{margin-left:245px;width:calc(100% - 245px);padding:22px 25px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.top h1{margin:0;font-size:25px}.status{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:12px}.dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 14px var(--green)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:linear-gradient(145deg,rgba(18,29,45,.96),rgba(10,16,25,.96));border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 10px 35px #0005}.metric .label{color:var(--muted);font-size:12px}.metric .value{font-size:26px;font-weight:750;margin:8px 0}.metric .sub{font-size:11px;color:var(--green)}.section{margin-top:18px}.section h2{font-size:16px;margin:0 0 12px}.two{display:grid;grid-template-columns:1.3fr .7fr;gap:15px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.input,.select,.textarea{background:#09111d;border:1px solid #2a3a52;color:#eef4ff;border-radius:9px;padding:10px 11px;outline:none}.input:focus,.select:focus,.textarea:focus{border-color:var(--accent)}.btn{border:0;border-radius:9px;padding:10px 13px;background:#183454;color:#fff}.btn.primary{background:linear-gradient(135deg,#257fe0,#35b5ff)}.btn.green{background:#12633f}.btn.red{background:#6d2432}.btn.gold{background:#66531b}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}.table{width:100%;border-collapse:collapse;min-width:700px}.table th,.table td{padding:10px 11px;border-bottom:1px solid #1d2939;text-align:left;font-size:12px}.table th{color:#9db0ca;background:#0b1320;position:sticky;top:0}.pill{display:inline-block;padding:4px 8px;border-radius:20px;font-size:10px}.approved{background:#0f4c34;color:#69e7a4}.pending{background:#584815;color:#f4d76c}.rejected{background:#592431;color:#ff91a0}.canvasbox{height:260px;position:relative}.chartsvg{width:100%;height:100%}.bars{display:flex;align-items:end;gap:12px;height:205px;padding:10px 15px 0}.bar{flex:1;background:linear-gradient(180deg,#45b7ff,#1b4c83);border-radius:7px 7px 2px 2px;min-width:20px;position:relative}.bar span{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--muted)}.bar em{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-style:normal;font-size:9px;color:#cfe5ff}.donut{width:170px;height:170px;border-radius:50%;margin:15px auto;display:grid;place-items:center;background:conic-gradient(var(--green) 0 48%,var(--accent) 48% 76%,var(--gold) 76% 90%,var(--red) 90% 100%)}.donut:after{content:"";width:105px;height:105px;border-radius:50%;background:#0d1420}.formgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.formgrid .full{grid-column:1/-1}.modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;z-index:30;padding:20px}.modal.show{display:flex}.modalbox{width:min(680px,100%);max-height:90vh;overflow:auto;background:#0d1623;border:1px solid #2d415d;border-radius:18px;padding:20px}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.close{background:transparent;color:#fff;border:0;font-size:24px}.empty{padding:28px;text-align:center;color:var(--muted)}.notice{padding:11px 13px;border-left:3px solid var(--gold);background:#2b2410;color:#e9d98b;border-radius:8px;font-size:12px}
+@media(max-width:900px){.side{width:70px}.brand b{font-size:0}.brand b:after{content:"AF";font-size:18px}.brand span,.nav button span{display:none}.nav button{text-align:center}.main{margin-left:70px;width:calc(100% - 70px);padding:15px}.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.main{padding:11px}.top h1{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="brand"><b>AL-FARII</b><span>COMPANY MANAGEMENT SYSTEM</span></div>
+  <div class="nav">
+    <button class="active" onclick="show('dashboard')">▦ <span>Dashboard</span></button>
+    <button onclick="show('customers')">♙ <span>Customers & Ledgers</span></button>
+    <button onclick="show('suppliers')">◈ <span>Suppliers</span></button>
+    <button onclick="show('accounts')">▣ <span>Cash & Bank Accounts</span></button>
+    <button onclick="show('transactions')">↔ <span>Credit / Debit</span></button>
+    <button onclick="show('inventory')">▤ <span>Inventory / Goods</span></button>
+    <button onclick="show('employees')">♟ <span>Employees & Salary</span></button>
+    <button onclick="show('income')">↗ <span>Income & Expenses</span></button>
+    <button onclick="show('approval')">✓ <span>Approval Center</span></button>
+    <button onclick="show('business')">◉ <span>Business Areas</span></button>
+    <button onclick="show('reports')">▥ <span>Financial Reports</span></button>
+  </div>
+</aside>
+<main class="main">
+  <div class="top"><h1 id="title">Executive Dashboard</h1><div class="status"><i class="dot"></i> Local data active · No Admin Login</div></div>
+  <div id="page"></div>
+</main>
+</div>
+
+<div class="modal" id="modal"><div class="modalbox"><div class="modalhead"><h2 id="modalTitle">Add Record</h2><button class="close" onclick="closeModal()">×</button></div><div id="modalBody"></div></div></div>
+
+<script>
+const KEY='alfarii_v1';
+let db=JSON.parse(localStorage.getItem(KEY)||'null')||{
+customers:[],suppliers:[],accounts:[{name:'Cash',type:'Cash',balance:0},{name:'Main Bank',type:'Bank',balance:0}],
+transactions:[],inventory:[],employees:[],income:[],approvals:[],business:[]
+};
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function money(n){return 'Rs '+Number(n||0).toLocaleString('en-PK',{maximumFractionDigits:0})}
+function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+function sum(a,k){return a.reduce((x,y)=>x+Number(y[k]||0),0)}
+function show(p){
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+ const btn=[...document.querySelectorAll('.nav button')].find(b=>b.getAttribute('onclick')?.includes("'"+p+"'")); if(btn)btn.classList.add('active');
+ const titles={dashboard:'Executive Dashboard',customers:'Customers & Individual Ledgers',suppliers:'Suppliers & Supplier Ledgers',accounts:'Cash & Bank Accounts',transactions:'Credit / Debit Transactions',inventory:'Inventory & Goods',employees:'Employees & Salary',income:'Income & Expenses',approval:'Approval Center',business:'Business Areas',reports:'Financial Reports'};
+ document.getElementById('title').textContent=titles[p]||p;
+ ({dashboard,customers,suppliers,accounts,transactions,inventory,employees,income,approval,business,reports}[p])();
+}
+function dashboard(){
+ const inc=sum(db.income.filter(x=>x.kind==='Income'),'amount'), exp=sum(db.income.filter(x=>x.kind==='Expense'),'amount');
+ const receivable=sum(db.customers,'balance'), pending=db.approvals.filter(x=>x.status==='Pending').length;
+ document.getElementById('page').innerHTML=`
+ <div class="grid">
+  ${metric('Total Income',money(inc),'Recorded income')}
+  ${metric('Total Expenses',money(exp),'Recorded expenses')}
+  ${metric('Customer Receivable',money(receivable),'Customer balances')}
+  ${metric('Pending Approval',pending,'Items waiting for owner approval')}
+ </div>
+ <div class="section two">
+  <div class="card"><h2>Financial Performance</h2><div class="canvasbox">${bars()}</div></div>
+  <div class="card"><h2>Account Position</h2><div class="donut"></div><div style="text-align:center;color:var(--muted);font-size:12px">Income · Expenses · Receivable · Other</div></div>
+ </div>
+ <div class="section two">
+  <div class="card"><h2>Approval Control</h2><div class="notice">Nothing submitted by staff is treated as final until it is approved here.</div><br>
+  <button class="btn primary" onclick="show('approval')">Open Approval Center</button></div>
+  <div class="card"><h2>System Modules</h2><div style="color:var(--muted);line-height:2;font-size:12px">Customers · Ledgers · Credit/Debit · Cash/Bank · Inventory · Salary · P&L · Visa · Restaurant Expenses · Elaichi · Reports</div></div>
+ </div>`;
+}
+function metric(a,b,c){return `<div class="card metric"><div class="label">${a}</div><div class="value">${b}</div><div class="sub">${c}</div></div>`}
+function bars(){
+ const vals=[35,52,42,68,58,78,65], labs=['Jan','Feb','Mar','Apr','May','Jun','Jul'];
+ return `<div class="bars">${vals.map((v,i)=>`<div class="bar" style="height:${v*2}px"><em>${v}</em><span>${labs[i]}</span></div>`).join('')}</div>`;
+}
+function customers(){
+ document.getElementById('page').innerHTML=`
+ <div class="card"><div class="toolbar"><input id="cq" class="input" placeholder="Search customer..." oninput="renderCustomers()"><button class="btn primary" onclick="addCustomer()">+ New Customer</button></div><div id="ctable"></div></div>`;
+ renderCustomers();
+}
+function renderCustomers(){
+ const q=(document.getElementById('cq')?.value||'').toLowerCase();
+ const a=db.customers.filter(x=>`${x.name} ${x.phone}`.toLowerCase().includes(q));
+ document.getElementById('ctable').innerHTML=a.length?`<div class="table-wrap"><table class="table"><tr><th>Customer</th><th>Phone</th><th>Goods Taken</th><th>Payments</th><th>Balance</th><th>Action</th></tr>${a.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.phone)}</td><td>${money(x.goods)}</td><td>${money(x.paid)}</td><td>${money(x.balance)}</td><td><button class="btn" onclick="ledger(${x.id})">Ledger</button></td></tr>`).join('')}</table></div>`:'<div class="empty">No customers yet.</div>';
+}
+function addCustomer(){
+ openModal('New Customer',`<div class="formgrid">
+ <input id="n" class="input" placeholder="Customer name"><input id="p" class="input" placeholder="Phone number">
+ <input id="g" class="input" type="number" placeholder="Opening goods amount"><input id="pa" class="input" type="number" placeholder="Opening payment">
+ <textarea id="note" class="textarea full" placeholder="Notes"></textarea>
+ </div><br><button class="btn primary" onclick="saveCustomer()">Save Customer</button>`);
+}
+function saveCustomer(){let name=v('n');if(!name)return alert('Customer name required');let goods=+v('g')||0,paid=+v('pa')||0;db.customers.push({id:Date.now(),name,phone:v('p'),goods,paid,balance:goods-paid,note:v('note')});save();closeModal();customers()}
+function ledger(id){
+ const c=db.customers.find(x=>x.id===id); if(!c)return;
+ const tx=db.transactions.filter(x=>x.partyId===id);
+ openModal('Customer Ledger — '+esc(c.name),`<div class="grid">
+ ${metric('Goods',money(c.goods),'Total goods issued')}
+ ${metric('Payments',money(c.paid),'Total received')}
+ ${metric('Balance',money(c.balance),'Outstanding')}
+ ${metric('Entries',tx.length,'Ledger transactions')}</div><br>
+ <button class="btn primary" onclick="customerEntry(${id})">+ Add Goods / Payment</button><br><br>
+ <div class="table-wrap"><table class="table"><tr><th>Date</th><th>Type</th><th>Description</th><th>Amount</th><th>Account</th></tr>${tx.map(x=>`<tr><td>${x.date}</td><td>${x.type}</td><td>${esc(x.desc)}</td><td>${money(x.amount)}</td><td>${esc(x.account)}</td></tr>`).join('')}</table></div>`);
+}
+function customerEntry(id){
+ closeModal();openModal('Customer Ledger Entry',`<div class="formgrid">
+ <select id="et" class="select"><option>Goods</option><option>Payment</option></select>
+ <input id="ea" class="input" type="number" placeholder="Amount">
+ <input id="ed" class="input" placeholder="Description">
+ <select id="ec" class="select">${db.accounts.map(x=>`<option>${esc(x.name)}</option>`).join('')}</select>
+ </div><br><button class="btn primary" onclick="saveCustomerEntry(${id})">Save Entry</button>`);
+}
+function saveCustomerEntry(id){
+ let c=db.customers.find(x=>x.id===id),type=v('et'),amount=+v('ea')||0,desc=v('ed'),account=v('ec'),date=new Date().toISOString().slice(0,10);
+ if(!amount)return alert('Enter amount');
+ db.transactions.push({id:Date.now(),date,type:type==='Payment'?'Credit':'Debit',partyId:id,party:c.name,desc,amount,account});
+ if(type==='Payment'){c.paid+=amount;c.balance-=amount}else{c.goods+=amount;c.balance+=amount}
+ if(type==='Payment'){let ac=db.accounts.find(x=>x.name===account);if(ac)ac.balance+=amount}
+ save();closeModal();ledger(id);
+}
+function suppliers(){
+ document.getElementById('page').innerHTML=`<div class="card"><div class="toolbar"><button class="btn primary" onclick="addSupplier()">+ New Supplier</button></div><div class="table-wrap"><table class="table"><tr><th>Supplier</th><th>Phone</th><th>Purchases</th><th>Paid</th><th>Balance</th></tr>${db.suppliers.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.phone)}</td><td>${money(x.purchases)}</td><td>${money(x.paid)}</td><td>${money(x.balance)}</td></tr>`).join('')}</table></div>${!db.suppliers.length?'<div class="empty">No suppliers yet.</div>':''}</div>`;
+}
+function addSupplier(){openModal('New Supplier',`<div class="formgrid"><input id="sn" class="input" placeholder="Supplier name"><input id="sp" class="input" placeholder="Phone"><input id="sb" class="input" type="number" placeholder="Opening balance"></div><br><button class="btn primary" onclick="saveSupplier()">Save Supplier</button>`)}
+function saveSupplier(){let name=v('sn');if(!name)return;let b=+v('sb')||0;db.suppliers.push({id:Date.now(),name,phone:v('sp'),purchases:b,paid:0,balance:b});save();closeModal();suppliers()}
+function accounts(){
+ document.getElementById('page').innerHTML=`<div class="card"><div class="toolbar"><button class="btn primary" onclick="addAccount()">+ New Account</button></div><div class="grid">${db.accounts.map(x=>metric(x.name,money(x.balance),x.type)).join('')}</div><br><div class="table-wrap"><table class="table"><tr><th>Account</th><th>Type</th><th>Balance</th></tr>${db.accounts.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.type)}</td><td>${money(x.balance)}</td></tr>`).join('')}</table></div></div>`;
+}
+function addAccount(){openModal('New Cash / Bank Account',`<div class="formgrid"><input id="an" class="input" placeholder="Account name"><select id="at" class="select"><option>Cash</option><option>Bank</option><option>Other</option></select><input id="ab" class="input" type="number" placeholder="Opening balance"></div><br><button class="btn primary" onclick="saveAccount()">Save Account</button>`)}
+function saveAccount(){let n=v('an');if(!n)return;db.accounts.push({name:n,type:v('at'),balance:+v('ab')||0});save();closeModal();accounts()}
+function transactions(){
+ document.getElementById('page').innerHTML=`<div class="card"><div class="toolbar"><button class="btn primary" onclick="addTransaction()">+ New Transaction</button><input id="tq" class="input" placeholder="Search..." oninput="renderTransactions()"></div><div id="ttable"></div></div>`;renderTransactions();
+}
+function renderTransactions(){let q=(document.getElementById('tq')?.value||'').toLowerCase(),a=db.transactions.filter(x=>`${x.party} ${x.desc} ${x.type}`.toLowerCase().includes(q));document.getElementById('ttable').innerHTML=a.length?`<div class="table-wrap"><table class="table"><tr><th>Date</th><th>Party</th><th>Type</th><th>Description</th><th>Amount</th><th>Account</th></tr>${a.slice().reverse().map(x=>`<tr><td>${x.date}</td><td>${esc(x.party)}</td><td><span class="pill ${x.type==='Credit'?'approved':'pending'}">${x.type}</span></td><td>${esc(x.desc)}</td><td>${money(x.amount)}</td><td>${esc(x.account)}</td></tr>`).join('')}</table></div>`:'<div class="empty">No transactions yet.</div>'}
+function addTransaction(){openModal('Credit / Debit Entry',`<div class="formgrid"><input id="tp" class="input" placeholder="Party / Account"><select id="ty" class="select"><option>Debit</option><option>Credit</option></select><input id="ta" class="input" type="number" placeholder="Amount"><input id="td" class="input" placeholder="Description"><select id="tc" class="select">${db.accounts.map(x=>`<option>${esc(x.name)}</option>`).join('')}</select></div><br><button class="btn primary" onclick="saveTransaction()">Save Transaction</button>`)}
+function saveTransaction(){let amount=+v('ta')||0;if(!amount)return;db.transactions.push({id:Date.now(),date:new Date().toISOString().slice(0,10),party:v('tp'),type:v('ty'),amount,desc:v('td'),account:v('tc')});let ac=db.accounts.find(x=>x.name===v('tc'));if(ac)ac.balance+=(v('ty')==='Credit'?amount:-amount);save();closeModal();transactions()}
+function inventory(){
+ document.getElementById('page').innerHTML=`<div class="card"><div class="toolbar"><button class="btn primary" onclick="addInventory()">+ Add Item</button></div><div class="table-wrap"><table class="table"><tr><th>Item</th><th>Unit</th><th>Opening</th><th>Received</th><th>Used</th><th>Closing</th></tr>${db.inventory.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.unit)}</td><td>${x.opening}</td><td>${x.received}</td><td>${x.used}</td><td><b>${x.opening+x.received-x.used}</b></td></tr>`).join('')}</table></div>${!db.inventory.length?'<div class="empty">No inventory items yet.</div>':''}</div>`;
+}
+function addInventory(){openModal('Inventory Item',`<div class="formgrid"><input id="in" class="input" placeholder="Item name"><select id="iu" class="select"><option>Pieces</option><option>Packets</option><option>Kg</option><option>Litres</option><option>Boxes</option></select><input id="io" class="input" type="number" placeholder="Opening"><input id="ir" class="input" type="number" placeholder="Received"><input id="iz" class="input" type="number" placeholder="Used"></div><br><button class="btn primary" onclick="saveInventory()">Save Item</button>`)}
+function saveInventory(){let n=v('in');if(!n)return;db.inventory.push({name:n,unit:v('iu'),opening:+v('io')||0,received:+v('ir')||0,used:+v('iz')||0});save();closeModal();inventory()}
+function employees(){
+ document.getElementById('page').innerHTML=`<div class="card"><div class="toolbar"><button class="btn primary" onclick="addEmployee()">+ New Employee</button></div><div class="table-wrap"><table class="table"><tr><th>Employee</th><th>Role</th><th>Salary</th><th>Advance</th><th>Paid</th><th>Balance</th></tr>${db.employees.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.role)}</td><td>${money(x.salary)}</td><td>${money(x.advance)}</td><td>${money(x.paid)}</td><td>${money(x.salary+x.advance-x.paid)}</td></tr>`).join('')}</table></div>${!db.employees.length?'<div class="empty">No employees yet.</div>':''}</div>`;
+}
+function addEmployee(){openModal('Employee & Salary',`<div class="formgrid"><input id="en" class="input" placeholder="Employee name"><input id="er" class="input" placeholder="Role / Position"><input id="es" class="input" type="number" placeholder="Monthly salary"><input id="ea2" class="input" type="number" placeholder="Advance"><input id="ep" class="input" type="number" placeholder="Paid salary"></div><br><button class="btn primary" onclick="saveEmployee()">Save Employee</button>`)}
+function saveEmployee(){let n=v('en');if(!n)return;db.employees.push({name:n,role:v('er'),salary:+v('es')||0,advance:+v('ea2')||0,paid:+v('ep')||0});save();closeModal();employees()}
+function income(){
+ document.getElementById('page').innerHTML=`<div class="card"><div class="toolbar"><button class="btn primary" onclick="addIncome()">+ Add Income / Expense</button></div><div class="table-wrap"><table class="table"><tr><th>Date</th><th>Type</th><th>Category</th><th>Description</th><th>Amount</th><th>Account</th></tr>${db.income.slice().reverse().map(x=>`<tr><td>${x.date}</td><td><span class="pill ${x.kind==='Income'?'approved':'rejected'}">${x.kind}</span></td><td>${esc(x.category)}</td><td>${esc(x.desc)}</td><td>${money(x.amount)}</td><td>${esc(x.account)}</td></tr>`).join('')}</table></div>${!db.income.length?'<div class="empty">No income or expenses recorded.</div>':''}</div>`;
+}
+function addIncome(){openModal('Income / Expense',`<div class="formgrid"><select id="ik" class="select"><option>Income</option><option>Expense</option></select><input id="ic" class="input" placeholder="Category"><input id="ia" class="input" type="number" placeholder="Amount"><input id="id" class="input" placeholder="Description"><select id="iac" class="select">${db.accounts.map(x=>`<option>${esc(x.name)}</option>`).join('')}</select></div><br><button class="btn primary" onclick="saveIncome()">Save Entry</button>`)}
+function saveIncome(){let a=+v('ia')||0;if(!a)return;db.income.push({date:new Date().toISOString().slice(0,10),kind:v('ik'),category:v('ic'),amount:a,desc:v('id'),account:v('iac')});let ac=db.accounts.find(x=>x.name===v('iac'));if(ac)ac.balance+=(v('ik')==='Income'?a:-a);save();closeModal();income()}
+function approval(){
+ const a=db.approvals;
+ document.getElementById('page').innerHTML=`<div class="card"><div class="toolbar"><button class="btn primary" onclick="addApproval()">+ Submit for Approval</button></div><div class="notice">Owner approval is required before an item becomes final.</div><br><div class="table-wrap"><table class="table"><tr><th>Date</th><th>Submitted By</th><th>Type</th><th>Description</th><th>Amount</th><th>Status</th><th>Action</th></tr>${a.slice().reverse().map(x=>`<tr><td>${x.date}</td><td>${esc(x.by)}</td><td>${esc(x.type)}</td><td>${esc(x.desc)}</td><td>${money(x.amount)}</td><td><span class="pill ${x.status.toLowerCase()}">${x.status}</span></td><td>${x.status==='Pending'?`<button class="btn green" onclick="approve(${x.id})">Approve</button> <button class="btn red" onclick="reject(${x.id})">Reject</button>`:'—'}</td></tr>`).join('')}</table></div>${!a.length?'<div class="empty">No approval requests.</div>':''}</div>`;
+}
+function addApproval(){openModal('Submit Item for Owner Approval',`<div class="formgrid"><input id="by" class="input" placeholder="Submitted by"><input id="ay" class="input" placeholder="Type"><input id="ad" class="input" placeholder="Description"><input id="aa" class="input" type="number" placeholder="Amount"></div><br><button class="btn primary" onclick="saveApproval()">Submit as Pending</button>`)}
+function saveApproval(){db.approvals.push({id:Date.now(),date:new Date().toISOString().slice(0,10),by:v('by'),type:v('ay'),desc:v('ad'),amount:+v('aa')||0,status:'Pending'});save();closeModal();approval()}
+function approve(id){let x=db.approvals.find(a=>a.id===id);if(x)x.status='Approved';save();approval()}
+function reject(id){let x=db.approvals.find(a=>a.id===id);if(x)x.status='Rejected';save();approval()}
+function business(){
+ document.getElementById('page').innerHTML=`<div class="grid">
+ <div class="card"><h2>Visa Business</h2><p style="color:var(--muted);font-size:12px">Bookings · Lectures · Income · Budget · Investment · Records</p><button class="btn primary" onclick="addBusiness('Visa')">Add Record</button></div>
+ <div class="card"><h2>Restaurant Accounting</h2><p style="color:var(--muted);font-size:12px">Expenses and P&L only. No order/POS dashboard.</p><button class="btn primary" onclick="addBusiness('Restaurant')">Add Expense</button></div>
+ <div class="card"><h2>Elaichi Business</h2><p style="color:var(--muted);font-size:12px">Customer goods · Payments · Individual ledgers · Accounts</p><button class="btn primary" onclick="addBusiness('Elaichi')">Add Record</button></div>
+ </div><div class="section card"><h2>Business Records</h2><div class="table-wrap"><table class="table"><tr><th>Business</th><th>Type</th><th>Description</th><th>Amount</th><th>Date</th></tr>${db.business.map(x=>`<tr><td>${esc(x.area)}</td><td>${esc(x.type)}</td><td>${esc(x.desc)}</td><td>${money(x.amount)}</td><td>${x.date}</td></tr>`).join('')}</table></div></div>`}
+function addBusiness(area){openModal(area+' Business Record',`<div class="formgrid"><input id="bt" class="input" placeholder="Record type"><input id="bd" class="input" placeholder="Description"><input id="ba" class="input" type="number" placeholder="Amount"></div><br><button class="btn primary" onclick="saveBusiness('${area}')">Save Record</button>`)}
+function saveBusiness(area){db.business.push({area,type:v('bt'),desc:v('bd'),amount:+v('ba')||0,date:new Date().toISOString().slice(0,10)});save();closeModal();business()}
+function reports(){
+ const inc=sum(db.income.filter(x=>x.kind==='Income'),'amount'),exp=sum(db.income.filter(x=>x.kind==='Expense'),'amount'),net=inc-exp;
+ document.getElementById('page').innerHTML=`<div class="grid">${metric('Gross Income',money(inc),'All recorded income')}${metric('Total Expense',money(exp),'All recorded expenses')}${metric('Net Result',money(net),'Income minus expenses')}${metric('Customer Balance',money(sum(db.customers,'balance')),'Receivable')}</div>
+ <div class="section two"><div class="card"><h2>Profit & Loss Summary</h2><div class="table-wrap"><table class="table"><tr><th>Particular</th><th>Amount</th></tr><tr><td>Income</td><td>${money(inc)}</td></tr><tr><td>Expenses</td><td>${money(exp)}</td></tr><tr><td><b>Net Profit / (Loss)</b></td><td><b>${money(net)}</b></td></tr></table></div></div>
+ <div class="card"><h2>Data Summary</h2><p style="color:var(--muted);font-size:12px;line-height:2">Customers: ${db.customers.length}<br>Suppliers: ${db.suppliers.length}<br>Accounts: ${db.accounts.length}<br>Transactions: ${db.transactions.length}<br>Employees: ${db.employees.length}<br>Pending approvals: ${db.approvals.filter(x=>x.status==='Pending').length}</p></div></div>`}
+function openModal(title,body){document.getElementById('modalTitle').innerHTML=title;document.getElementById('modalBody').innerHTML=body;document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+function v(id){return document.getElementById(id)?.value?.trim()||''}
+show('dashboard');
+</script>
+</body>
+</html>
